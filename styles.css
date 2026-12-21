@@ -119,6 +119,19 @@ button { cursor: pointer; }
 @keyframes family-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 @keyframes heart-pop { 0%, 100% { scale: .88; } 50% { scale: 1.12; } }
 
+@media (max-width: 900px) {
+  .welcome-screen { padding: 16px; }
+  .welcome-card { width: min(720px, 100%); min-height: 0; grid-template-columns: 1fr; border-radius: 22px; }
+  .welcome-copy { padding: 38px 44px 10px; }
+  .welcome-brand { margin-bottom: 30px; }
+  .welcome-eyebrow { margin: 0 0 11px; }
+  .welcome-copy h1 { font-size: clamp(36px, 6vw, 48px); }
+  .welcome-description { font-size: 13px; }
+  .welcome-tip { margin: 18px 0 0; padding-top: 0; }
+  .welcome-art { min-height: 0; height: 360px; padding: 8px 20px 20px; }
+  .welcome-illustration { width: min(100%, 440px); }
+}
+
 .inspection-app { min-height: 100vh; position: relative; isolation: isolate; }
 .inspection-app[hidden] { display: none !important; }
 .ambient-art { position: fixed; inset: 0; z-index: 0; overflow: hidden; opacity: .09; pointer-events: none; }
@@ -219,6 +232,12 @@ h1 span { color: var(--green); }
 }
 
 .guide-card { padding: 14px 18px; position: sticky; top: 20px; }
+
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .guide-card { position: static; }
+}
+
 .guide-heading { display: flex; align-items: center; gap: 9px; padding: 0; list-style: none; cursor: pointer; user-select: none; }
 .guide-heading::-webkit-details-marker { display: none; }
 .guide-heading:focus-visible { border-radius: 5px; outline: 2px solid #83a795; outline-offset: 4px; }
@@ -319,14 +338,10 @@ h1 span { color: var(--green); }
 .print-report { display: none; }
 
 @media (max-width: 760px) {
-  .welcome-screen { padding: 16px; }
   .welcome-card { max-width: 560px; min-height: 0; grid-template-columns: 1fr; border-radius: 22px; }
   .welcome-copy { padding: 30px 32px 8px; }
   .welcome-brand { margin-bottom: 27px; }
-  .welcome-eyebrow { margin: 0 0 11px; }
   .welcome-copy h1 { font-size: clamp(36px, 7vw, 46px); }
-  .welcome-description { font-size: 13px; }
-  .welcome-tip { margin: 18px 0 0; padding-top: 0; }
   .welcome-art { min-height: 0; height: 330px; padding: 8px 20px 20px; }
   .welcome-illustration { width: min(100%, 410px); }
   .topbar { height: 60px; padding: 0 20px; }
@@ -336,8 +351,6 @@ h1 span { color: var(--green); }
   .intro-stamp { width: 76px; height: 76px; margin-right: 3px; font-size: 6px; }
   .stamp-icon { font-size: 21px; }
   .intro-copy { max-width: 430px; font-size: 12px; }
-  .workspace { grid-template-columns: 1fr; gap: 13px; }
-  .guide-card { position: static; padding: 12px 15px; }
   .steps { grid-template-columns: 1fr; gap: 12px; margin: 12px 0; }
   .steps li { gap: 9px; }
   .steps li > span { width: 26px; height: 26px; font-size: 9px; flex: 0 0 auto; }
