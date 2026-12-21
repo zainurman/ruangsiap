@@ -4,6 +4,8 @@ const findingsList = document.getElementById("findingsList");
 const emptyState = document.getElementById("emptyState");
 const findingCount = document.getElementById("findingCount");
 const printReportContent = document.getElementById("printReportContent");
+const welcomeScreen = document.getElementById("welcomeScreen");
+const inspectionApp = document.getElementById("inspectionApp");
 const findings = [];
 const maxPhotoSize = 10 * 1024 * 1024;
 
@@ -340,6 +342,11 @@ function buildPrintReport() {
   return true;
 }
 
+document.getElementById("readyInspection").addEventListener("click", () => {
+  welcomeScreen.hidden = true;
+  inspectionApp.hidden = false;
+  window.scrollTo(0, 0);
+});
 document.getElementById("addFinding").addEventListener("click", addFinding);
 document.getElementById("printReport").addEventListener("click", () => {
   if (buildPrintReport()) window.print();

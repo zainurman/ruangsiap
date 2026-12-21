@@ -22,12 +22,13 @@ Jika ingin mengedit proyek dari komputer lain, unduh file dari repository atau g
 
 ## Alur penggunaan
 
-1. Isi alamat rumah dan informasi pemilik/developer.
-2. Saat inspeksi, tambahkan tanggal, satu atau beberapa foto, dan keterangan untuk setiap temuan. Pilih beberapa foto sekaligus dari perangkat, atau gunakan kamera berulang kali untuk menambahkan foto satu per satu.
-3. Ulangi langkah tersebut sampai semua temuan tercatat.
-4. Pilih **Generate Laporan**. Dialog cetak browser akan terbuka.
-5. Cetak laporan untuk diserahkan kepada developer. Developer dapat menulis action perbaikan dan due date pada ruang jawaban yang tersedia di setiap temuan.
-6. Untuk menyimpan salinan digital, pilih **Save as PDF** pada dialog cetak browser.
+1. Klik **Siap Inspeksi** pada halaman pembuka.
+2. Isi alamat rumah dan informasi pemilik/developer.
+3. Saat inspeksi, tambahkan tanggal, satu atau beberapa foto, dan keterangan untuk setiap temuan. Pilih beberapa foto sekaligus dari perangkat, atau gunakan kamera berulang kali untuk menambahkan foto satu per satu.
+4. Ulangi langkah tersebut sampai semua temuan tercatat.
+5. Pilih **Generate Laporan**. Dialog cetak browser akan terbuka.
+6. Cetak laporan untuk diserahkan kepada developer. Developer dapat menulis action perbaikan dan due date pada ruang jawaban yang tersedia di setiap temuan.
+7. Untuk menyimpan salinan digital, pilih **Save as PDF** pada dialog cetak browser.
 
 ## Catatan data
 

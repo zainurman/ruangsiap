@@ -3,22 +3,121 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f7f5">
+    <meta name="theme-color" content="#fff8eb">
     <meta name="description" content="Susun laporan inspeksi rumah dan cetak untuk diserahkan kepada developer.">
     <title>RuangSiap — Inspeksi Rumah</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="RuangSiap, beranda">
-        <span class="brand-mark" aria-hidden="true">R</span>
-        <span>ruang<span class="brand-light">siap</span></span>
-      </a>
-      <span class="topbar-note"><span class="status-dot"></span> Laporan inspeksi rumah</span>
-    </header>
+    <section id="welcomeScreen" class="welcome-screen" aria-labelledby="welcomeTitle">
+      <div class="welcome-card">
+        <div class="welcome-copy">
+          <a class="brand welcome-brand" href="#" aria-label="RuangSiap">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span>ruang<span class="brand-light">siap</span></span>
+          </a>
+          <p class="eyebrow welcome-eyebrow">RUMAH BARU, CERITA BARU</p>
+          <h1 id="welcomeTitle">Siap menyambut<br><span>rumah impian?</span></h1>
+          <p class="welcome-description">Yuk, periksa setiap sudut rumah dengan tenang. Catat temuan dan siapkan laporan serah-terima dengan mudah.</p>
+          <button id="readyInspection" class="button welcome-button" type="button">
+            Siap Inspeksi <span aria-hidden="true">→</span>
+          </button>
+          <p class="welcome-tip"><span aria-hidden="true">✦</span> Ambil foto dan catat setiap temuan satu per satu.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <svg class="welcome-illustration" viewBox="0 0 600 460" role="presentation">
+            <circle class="welcome-sun" cx="492" cy="82" r="36" fill="#ffd46e"/>
+            <path class="welcome-cloud cloud-one" d="M76 104c0-15 12-27 27-27 5-18 22-30 41-30 22 0 40 17 42 39 15 1 27 13 27 28H76z" fill="#fff" opacity=".9"/>
+            <path class="welcome-cloud cloud-two" d="M385 146c0-10 8-18 18-18 4-13 16-21 29-21 16 0 28 12 30 27 11 1 19 9 19 20h-96z" fill="#fff" opacity=".8"/>
+            <ellipse cx="300" cy="395" rx="230" ry="25" fill="#d9eecb"/>
+            <g class="welcome-house">
+              <path d="M142 205 300 78l158 127v166H142z" fill="#fff4d8" stroke="#557b62" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M112 210 300 59l188 151-20 24-168-134-168 134z" fill="#ed9674" stroke="#557b62" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M246 272h108v99H246z" fill="#9fc9cb" stroke="#557b62" stroke-width="6" rx="4"/>
+              <path d="M300 272v99M246 321h108" stroke="#fff9e8" stroke-width="6"/>
+              <path d="M369 261h57v110h-57z" fill="#a76b51" stroke="#557b62" stroke-width="6" rx="4"/>
+              <circle cx="412" cy="318" r="4" fill="#ffe18b"/>
+              <path d="M171 251h45v47h-45zM383 180h45v40h-45z" fill="#cce9ec" stroke="#557b62" stroke-width="5" rx="4"/>
+              <path d="M193 252v45M383 200h45" stroke="#fff" stroke-width="5"/>
+            </g>
+            <g class="welcome-family">
+              <g class="family-person family-parent-left">
+                <path d="M193 318q-9 5-14 21l-11 34h25l17-28zM226 319q10 3 14 16l17 38h-25l-21-30z" fill="#f2b28f" stroke="#557b62" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M193 309q18-12 37 0l11 57h-58z" fill="#70b7a0" stroke="#557b62" stroke-width="5" stroke-linejoin="round"/>
+                <path d="m193 365-8 40h18l11-40M222 365l8 40h18l-9-40" fill="#456b58" stroke="#557b62" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="211" cy="277" r="27" fill="#f2b28f" stroke="#557b62" stroke-width="5"/>
+                <path d="M185 276q1-34 30-34 21 3 24 28-14-2-22-17-9 13-32 15z" fill="#594639"/>
+                <circle cx="202" cy="279" r="2.5" fill="#3c4840"/><circle cx="220" cy="279" r="2.5" fill="#3c4840"/>
+                <path d="M205 290q7 6 13 0" fill="none" stroke="#a85f54" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <g class="family-person family-parent-right">
+                <path d="M365 320q-12 4-17 18l-16 34h25l22-31zM398 318q12 4 17 17l15 37h-24l-21-30z" fill="#d99b72" stroke="#557b62" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M367 307q16-10 35 1l14 60h-65z" fill="#829ed1" stroke="#557b62" stroke-width="5" stroke-linejoin="round"/>
+                <path d="m365 365-7 40h18l12-40M393 365l8 40h18l-8-40" fill="#456b58" stroke="#557b62" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="383" cy="277" r="27" fill="#d99b72" stroke="#557b62" stroke-width="5"/>
+                <path d="M356 271q3-31 31-31 25 2 28 28-17-2-28-15-9 13-31 18z" fill="#352e2b"/>
+                <circle cx="374" cy="279" r="2.5" fill="#3c4840"/><circle cx="392" cy="279" r="2.5" fill="#3c4840"/>
+                <path d="M377 290q7 6 13 0" fill="none" stroke="#995c4d" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <g class="family-person family-child">
+                <path d="M278 342q-8 4-11 14l-8 20h19l12-18zM307 342q8 4 11 14l8 20h-19l-12-18z" fill="#efb68e" stroke="#557b62" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M278 337q14-9 29 0l8 42h-44z" fill="#f2c65f" stroke="#557b62" stroke-width="4" stroke-linejoin="round"/>
+                <path d="m282 377-5 30h14l7-30M303 377l6 30h14l-7-30" fill="#6d6c9c" stroke="#557b62" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="293" cy="316" r="22" fill="#efb68e" stroke="#557b62" stroke-width="4"/>
+                <path d="M271 314q2-26 24-26 19 2 21 23-11 0-22-12-8 11-23 13z" fill="#654d3c"/>
+                <circle cx="286" cy="317" r="2" fill="#3c4840"/><circle cx="300" cy="317" r="2" fill="#3c4840"/>
+                <path d="M288 326q5 5 10 0" fill="none" stroke="#a85f54" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="welcome-plants" fill="#6da27b" stroke="#557b62" stroke-width="3">
+              <path d="M96 383h45l-6 28h-33z"/>
+              <path d="M117 382q-32-14-22-37 23 0 24 27 1-39 27-40 8 25-23 44"/>
+              <path d="M460 382h45l-6 28h-33z"/>
+              <path d="M482 382q-32-14-22-37 23 0 24 27 1-39 27-40 8 25-23 44"/>
+            </g>
+            <path class="welcome-heart" d="M87 192c-14-12-30 9 0 29 30-20 14-41 0-29z" fill="#f1a184"/>
+            <path class="welcome-heart heart-two" d="M514 245c-10-9-22 7 0 21 22-14 10-30 0-21z" fill="#f1a184"/>
+          </svg>
+          <p class="welcome-art-caption">Rumah yang siap, dimulai dari inspeksi yang teliti.</p>
+        </div>
+      </div>
+      <p class="welcome-credit">This Website Dev by Zain2026</p>
+    </section>
 
-    <main class="page-shell">
+    <div id="inspectionApp" class="inspection-app" hidden>
+      <div class="ambient-art" aria-hidden="true">
+        <svg class="ambient-home" viewBox="0 0 200 200">
+          <path d="m25 90 75-62 75 62v82H25z" fill="#f4c968" stroke="#47866d" stroke-width="5" stroke-linejoin="round"/>
+          <path d="m15 93 85-70 85 70" fill="none" stroke="#e88e70" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 119h44v53H78zM42 106h22v22H42zM137 106h22v22h-22z" fill="#b9dfe0" stroke="#47866d" stroke-width="4"/>
+        </svg>
+        <svg class="ambient-family" viewBox="0 0 220 160">
+          <g stroke="#47866d" stroke-width="4" stroke-linejoin="round">
+            <circle cx="52" cy="35" r="20" fill="#f0bd92"/>
+            <path d="M31 33q4-23 24-22 17 2 18 21-14-2-22-12-7 10-20 13z" fill="#795847"/>
+            <path d="M30 61q22-12 44 0l7 53H23z" fill="#80b89d"/>
+            <path d="m34 112-7 40h16l10-40M65 112l8 40h16l-9-40" fill="#6b7896"/>
+            <circle cx="113" cy="53" r="16" fill="#efb68e"/>
+            <path d="M96 51q2-20 19-20 15 1 16 19-10 0-18-9-6 9-17 10z" fill="#584438"/>
+            <path d="M96 73q17-9 34 0l6 42H90z" fill="#f2c65f"/>
+            <path d="m99 112-5 39h13l8-39M119 112l6 39h13l-7-39" fill="#6d6c9c"/>
+            <circle cx="174" cy="34" r="20" fill="#d99b72"/>
+            <path d="M153 31q4-22 24-21 16 2 18 20-13-2-22-11-7 10-20 12z" fill="#382f2a"/>
+            <path d="M152 60q22-12 44 0l7 54h-59z" fill="#829ed1"/>
+            <path d="m156 112-7 40h16l10-40M187 112l8 40h16l-9-40" fill="#6b7896"/>
+          </g>
+        </svg>
+      </div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="RuangSiap, beranda">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>ruang<span class="brand-light">siap</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Laporan inspeksi rumah</span>
+      </header>
+
+      <main class="page-shell">
       <section class="intro">
         <div>
           <p class="eyebrow">SERAH TERIMA RUMAH</p>
@@ -109,8 +208,9 @@
         <span><b>ruangsiap</b> · Inspeksi lebih teliti, serah-terima lebih tenang.</span>
         <small>This Website Dev by Zain2026</small>
       </footer>
-    </main>
+      </main>
 
-    <section id="printReportContent" class="print-report" aria-label="Laporan inspeksi untuk dicetak"></section>
+      <section id="printReportContent" class="print-report" aria-label="Laporan inspeksi untuk dicetak"></section>
+    </div>
   </body>
 </html>
