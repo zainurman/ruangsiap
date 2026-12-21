@@ -23,7 +23,7 @@ Jika ingin mengedit proyek dari komputer lain, unduh file dari repository atau g
 ## Alur penggunaan
 
 1. Isi alamat rumah dan informasi pemilik/developer.
-2. Saat inspeksi, tambahkan tanggal, foto, dan keterangan untuk setiap temuan.
+2. Saat inspeksi, tambahkan tanggal, satu atau beberapa foto, dan keterangan untuk setiap temuan. Pilih beberapa foto sekaligus dari perangkat, atau gunakan kamera berulang kali untuk menambahkan foto satu per satu.
 3. Ulangi langkah tersebut sampai semua temuan tercatat.
 4. Pilih **Generate Laporan**. Dialog cetak browser akan terbuka.
 5. Cetak laporan untuk diserahkan kepada developer. Developer dapat menulis action perbaikan dan due date pada ruang jawaban yang tersedia di setiap temuan.
@@ -31,4 +31,4 @@ Jika ingin mengedit proyek dari komputer lain, unduh file dari repository atau g
 
 ## Catatan data
 
-Aplikasi ini tidak memakai akun, server, atau database. Isian dan foto hanya berada sementara di halaman/browser saat dibuka dan akan hilang saat halaman dimuat ulang atau ditutup. Simpan laporan sebagai PDF sebelum meninggalkan halaman. Foto dibatasi maksimal 10 MB per temuan.
+Aplikasi ini tidak memakai akun, server, atau database. Isian dan foto hanya berada sementara di halaman/browser saat dibuka dan akan hilang saat halaman dimuat ulang atau ditutup. Simpan laporan sebagai PDF sebelum meninggalkan halaman. Setiap foto dibatasi maksimal 10 MB.

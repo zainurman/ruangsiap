@@ -34,7 +34,6 @@ function createField(labelText, name, options) {
   } else {
     input = document.createElement("input");
     input.type = options.type || "text";
-    if (options.type === "file") input.accept = "image/*";
     if (options.type === "date" && options.defaultToday) input.value = getLocalDateValue();
     input.placeholder = options.placeholder || "";
   }
@@ -77,21 +76,57 @@ function createFindingCard(finding, index) {
   const metaGrid = document.createElement("div");
   metaGrid.className = "finding-meta-grid";
   const dateField = createField("Tanggal temuan", "date", { type: "date", defaultToday: true });
-  const photoField = createField("Foto temuan", "photo", { type: "file" });
+  const photoWrapper = document.createElement("div");
+  photoWrapper.className = "field";
+  finding.photos = [];
+  const photoLabel = document.createElement("span");
+  photoLabel.textContent = "Foto temuan";
+
+  const deviceInput = document.createElement("input");
+  deviceInput.type = "file";
+  deviceInput.accept = "image/*";
+  deviceInput.multiple = true;
+  deviceInput.hidden = true;
+  deviceInput.setAttribute("aria-label", "Pilih foto dari perangkat");
+
+  const cameraInput = document.createElement("input");
+  cameraInput.type = "file";
+  cameraInput.accept = "image/*";
+  cameraInput.setAttribute("capture", "environment");
+  cameraInput.hidden = true;
+  cameraInput.setAttribute("aria-label", "Ambil foto menggunakan kamera");
+
+  const photoActions = document.createElement("div");
+  photoActions.className = "photo-actions";
+  const deviceButton = document.createElement("button");
+  deviceButton.className = "button button-secondary photo-action-button";
+  deviceButton.type = "button";
+  deviceButton.textContent = "Pilih dari perangkat";
+  deviceButton.addEventListener("click", () => deviceInput.click());
+  const cameraButton = document.createElement("button");
+  cameraButton.className = "button button-camera photo-action-button";
+  cameraButton.type = "button";
+  cameraButton.textContent = "Ambil foto";
+  cameraButton.addEventListener("click", () => cameraInput.click());
+  photoActions.append(deviceButton, cameraButton);
+
+  const photoHint = document.createElement("small");
+  photoHint.className = "photo-hint";
+  photoHint.textContent = "Pilih beberapa foto sekaligus atau ambil foto satu per satu.";
+  photoWrapper.append(photoLabel, photoActions, photoHint, deviceInput, cameraInput);
   const dateValue = dateField.input.value;
   finding.date = dateValue;
-  const photoPreview = document.createElement("img");
-  photoPreview.className = "photo-preview";
-  photoPreview.alt = "Pratinjau foto temuan";
-  photoField.wrapper.appendChild(photoPreview);
+  const photoPreviews = document.createElement("div");
+  photoPreviews.className = "photo-previews";
+  photoWrapper.appendChild(photoPreviews);
   const photoError = document.createElement("span");
   photoError.className = "photo-error";
   photoError.hidden = true;
   photoError.style.color = "#a13e37";
   photoError.style.fontWeight = "400";
   photoError.setAttribute("role", "alert");
-  photoField.wrapper.appendChild(photoError);
-  metaGrid.append(dateField.wrapper, photoField.wrapper);
+  photoWrapper.appendChild(photoError);
+  metaGrid.append(dateField.wrapper, photoWrapper);
 
   const captionField = createField("Keterangan temuan", "caption", {
     type: "textarea",
@@ -108,45 +143,79 @@ function createFindingCard(finding, index) {
     });
   });
 
-  photoField.input.addEventListener("change", () => {
-    const file = photoField.input.files && photoField.input.files[0];
+  function renderPhotoPreviews() {
+    photoPreviews.replaceChildren();
+    finding.photos.forEach((photo, photoIndex) => {
+      const preview = document.createElement("div");
+      preview.className = "photo-preview";
+      const image = document.createElement("img");
+      image.src = photo;
+      image.alt = `Pratinjau foto ${photoIndex + 1} untuk temuan`;
+      const removePhotoButton = document.createElement("button");
+      removePhotoButton.className = "remove-photo";
+      removePhotoButton.type = "button";
+      removePhotoButton.textContent = "×";
+      removePhotoButton.setAttribute("aria-label", `Hapus foto ${photoIndex + 1}`);
+      removePhotoButton.addEventListener("click", () => {
+        finding.photos.splice(photoIndex, 1);
+        renderPhotoPreviews();
+      });
+      preview.append(image, removePhotoButton);
+      photoPreviews.appendChild(preview);
+    });
+  }
+
+  const handlePhotoChange = (event) => {
+    const input = event.currentTarget;
+    const files = Array.from(input.files || []);
     photoError.hidden = true;
     photoError.textContent = "";
-    if (!file) {
-      finding.photo = "";
-      photoPreview.removeAttribute("src");
-      photoPreview.classList.remove("is-visible");
-      return;
-    }
-    if (!file.type.startsWith("image/")) {
-      photoField.input.value = "";
-      photoError.textContent = "Pilih file gambar yang valid.";
-      photoError.hidden = false;
-      return;
-    }
-    if (file.size > maxPhotoSize) {
-      photoField.input.value = "";
-      photoError.textContent = "Ukuran foto maksimal 10 MB.";
-      photoError.hidden = false;
-      return;
-    }
-    const reader = new FileReader();
-    reader.addEventListener("load", () => {
-      if (typeof reader.result !== "string") {
-        photoError.textContent = "Foto tidak dapat dibaca. Silakan pilih ulang.";
-        photoError.hidden = false;
-        return;
+    if (files.length === 0) return;
+    input.value = "";
+    const validFiles = [];
+    const photoErrors = [];
+    files.forEach((file) => {
+      if (!file.type.startsWith("image/")) {
+        photoErrors.push(`${file.name}: pilih file gambar.`);
+      } else if (file.size > maxPhotoSize) {
+        photoErrors.push(`${file.name}: ukuran foto maksimal 10 MB.`);
+      } else {
+        validFiles.push(file);
       }
-      finding.photo = reader.result;
-      photoPreview.src = reader.result;
-      photoPreview.classList.add("is-visible");
     });
-    reader.addEventListener("error", () => {
-      photoError.textContent = "Terjadi kesalahan saat membaca foto. Silakan coba lagi.";
-      photoError.hidden = false;
-    });
-    reader.readAsDataURL(file);
-  });
+
+    function updatePhotoError() {
+      photoError.textContent = photoErrors.join(" ");
+      photoError.hidden = photoErrors.length === 0;
+    }
+
+    function readNextPhoto(index) {
+      if (index >= validFiles.length) return;
+      const file = validFiles[index];
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        if (typeof reader.result !== "string") {
+          photoErrors.push(`${file.name}: foto tidak dapat dibaca.`);
+        } else {
+          finding.photos.push(reader.result);
+          renderPhotoPreviews();
+        }
+        updatePhotoError();
+        readNextPhoto(index + 1);
+      });
+      reader.addEventListener("error", () => {
+        photoErrors.push(`${file.name}: terjadi kesalahan saat membaca foto.`);
+        updatePhotoError();
+        readNextPhoto(index + 1);
+      });
+      reader.readAsDataURL(file);
+    }
+
+    updatePhotoError();
+    readNextPhoto(0);
+  };
+  deviceInput.addEventListener("change", handlePhotoChange);
+  cameraInput.addEventListener("change", handlePhotoChange);
   return card;
 }
 
@@ -226,12 +295,17 @@ function buildPrintReport() {
     details.className = "print-finding-meta";
     addPrintField(details, "Tanggal temuan", formatDate(finding.date), false);
     section.appendChild(details);
-    if (finding.photo) {
-      const photo = document.createElement("img");
-      photo.className = "print-photo";
-      photo.src = finding.photo;
-      photo.alt = `Foto temuan ${index + 1}`;
-      section.appendChild(photo);
+    if (finding.photos.length > 0) {
+      const photos = document.createElement("div");
+      photos.className = "print-photos";
+      finding.photos.forEach((photo, photoIndex) => {
+        const image = document.createElement("img");
+        image.className = "print-photo";
+        image.src = photo;
+        image.alt = `Foto ${photoIndex + 1} untuk temuan ${index + 1}`;
+        photos.appendChild(image);
+      });
+      section.appendChild(photos);
     }
     addPrintText(section, "p", finding.caption || "Keterangan temuan belum diisi.", "print-caption");
 
