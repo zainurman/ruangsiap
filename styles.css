@@ -408,6 +408,9 @@ h1 span { color: var(--green); }
   .print-finding-heading { display: flex; align-items: baseline; gap: 8pt; margin-bottom: 6pt; }
   .print-finding-number { color: #39745b; font-size: 8pt; font-weight: bold; letter-spacing: .8pt; }
   .print-finding-title { margin: 0; color: #253b30; font-size: 13pt; line-height: 1.2; }
+  .print-finding-columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: 11pt; }
+  .print-inspection-column { min-width: 0; }
+  .print-column-title { margin: 0 0 7pt; padding-bottom: 5pt; border-bottom: 1px solid #dce5dd; color: #315c4d; font-size: 9pt; }
   .print-finding-meta { margin-bottom: 7pt; }
   .print-finding-meta .print-meta-item { display: flex; align-items: baseline; gap: 5pt; }
   .print-finding-meta .print-meta-item strong { font-size: 8pt; }
@@ -418,14 +421,20 @@ h1 span { color: var(--green); }
   .print-description { margin: 8pt 0 10pt; }
   .print-description h3 { margin: 0 0 3pt; color: #68766d; font-size: 7.5pt; letter-spacing: .5pt; text-transform: uppercase; }
   .print-caption { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
-  .print-response { padding: 9pt 10pt; border: 1px solid #d7e0d8; border-radius: 3pt; background: #fbfcfb; break-inside: avoid-page; }
-  .print-response h3 { margin: 0 0 8pt; padding-bottom: 5pt; border-bottom: 1px solid #dce5dd; color: #315c4d; font-size: 9pt; }
+  .print-response { min-width: 0; padding: 9pt 10pt; border: 1px solid #d7e0d8; border-radius: 3pt; background: #fbfcfb; break-inside: avoid-page; }
+  .print-response h3 { margin-bottom: 7pt; }
   .write-field { margin-top: 7pt; font-size: 8pt; }
   .write-field strong { display: block; color: #3e4c43; }
   .write-lines { height: 28pt; margin-top: 2pt; background: repeating-linear-gradient(to bottom, transparent 0, transparent 13pt, #c8d1ca 13pt, #c8d1ca 13.6pt); }
   .response-action .write-lines, .response-plan .write-lines, .response-notes .write-lines { height: 27pt; }
   .print-response-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
   .response-deadline .write-lines { height: 17pt; padding: 0 2pt 2pt; border-bottom: 1px solid #aeb9b0; background: none; color: #526158; font-size: 8pt; letter-spacing: 1pt; text-align: center; }
+  .print-signature { width: 48%; margin: 18pt 0 0 auto; padding: 9pt 10pt; border: 1px solid #d7e0d8; break-inside: avoid-page; }
+  .print-signature h2 { margin: 0 0 4pt; color: #315c4d; font-size: 9pt; }
+  .print-signature-note { margin: 0 0 10pt; color: #626d65; font-size: 8pt; }
+  .print-signature-label { margin: 0; color: #68766d; font-size: 7.5pt; }
+  .print-signature-line { height: 28pt; border-bottom: 1px solid #9faea2; }
+  .print-signature-name { margin: 4pt 0 0; font-size: 8.5pt; font-weight: bold; text-align: center; }
   .print-footer { margin-top: 13pt; padding-top: 6pt; border-top: 1px solid #d9dfda; color: #707a73; font-size: 7.5pt; }
   .print-footer p { margin: 0 0 3pt; }
   .print-credit { color: #52695a; font-weight: bold; }

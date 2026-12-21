@@ -311,12 +311,18 @@ function buildPrintReport() {
     const heading = document.createElement("div");
     heading.className = "print-finding-heading";
     addPrintText(heading, "span", `TEMUAN ${String(index + 1).padStart(2, "0")}`, "print-finding-number");
-    addPrintText(heading, "h2", "Hasil inspeksi", "print-finding-title");
+    addPrintText(heading, "h2", "Rangkuman temuan dan tindak lanjut", "print-finding-title");
     section.appendChild(heading);
+
+    const columns = document.createElement("div");
+    columns.className = "print-finding-columns";
+    const inspection = document.createElement("section");
+    inspection.className = "print-inspection-column";
+    addPrintText(inspection, "h3", "Hasil inspeksi", "print-column-title");
     const details = document.createElement("div");
     details.className = "print-finding-meta";
     addPrintField(details, "Tanggal ditemukan", formatDate(finding.date), false);
-    section.appendChild(details);
+    inspection.appendChild(details);
     if (finding.photos.length > 0) {
       const photos = document.createElement("div");
       photos.className = "print-photos";
@@ -327,19 +333,20 @@ function buildPrintReport() {
         image.alt = `Foto ${photoIndex + 1} untuk temuan ${index + 1}`;
         photos.appendChild(image);
       });
-      section.appendChild(photos);
+      inspection.appendChild(photos);
     } else {
-      addPrintText(section, "p", "Tidak ada foto yang dilampirkan.", "print-no-photos");
+      addPrintText(inspection, "p", "Tidak ada foto yang dilampirkan.", "print-no-photos");
     }
     const description = document.createElement("div");
     description.className = "print-description";
     addPrintText(description, "h3", "Keterangan temuan");
     addPrintText(description, "p", finding.caption || "Keterangan belum diisi.", "print-caption");
-    section.appendChild(description);
+    inspection.appendChild(description);
+    columns.appendChild(inspection);
 
     const response = document.createElement("section");
     response.className = "print-response";
-    addPrintText(response, "h3", "Tindak lanjut developer");
+    addPrintText(response, "h3", "Tindak lanjut developer", "print-column-title");
     addPrintResponseField(response, "Tindakan perbaikan", "response-action");
     addPrintResponseField(response, "Rencana / jadwal perbaikan", "response-plan");
     const responseDetails = document.createElement("div");
@@ -348,9 +355,19 @@ function buildPrintReport() {
     addPrintResponseField(responseDetails, "Batas waktu penyelesaian", "response-deadline", "____ / ____ / ______");
     response.appendChild(responseDetails);
     addPrintResponseField(response, "Catatan developer", "response-notes");
-    section.appendChild(response);
+    columns.appendChild(response);
+    section.appendChild(columns);
     printReportContent.appendChild(section);
   });
+  const signature = document.createElement("section");
+  signature.className = "print-signature";
+  addPrintText(signature, "h2", "Tanda tangan pemilik rumah");
+  addPrintText(signature, "p", "Saya menyatakan temuan di atas telah disampaikan untuk ditindaklanjuti.", "print-signature-note");
+  addPrintText(signature, "p", "Tanda tangan", "print-signature-label");
+  addPrintText(signature, "div", "", "print-signature-line");
+  addPrintText(signature, "p", document.getElementById("ownerName").value.trim() || "Nama belum diisi", "print-signature-name");
+  printReportContent.appendChild(signature);
+
   const footer = document.createElement("footer");
   footer.className = "print-footer";
   addPrintText(footer, "p", "Dokumen ini merupakan catatan inspeksi rumah sebelum serah-terima. Mohon isi tindak lanjut untuk setiap temuan.");
