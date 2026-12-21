@@ -253,12 +253,28 @@ function addPrintText(parent, tag, text, className) {
 
 function addPrintField(parent, label, value, isFull) {
   const item = document.createElement("div");
-  if (isFull) item.className = "full";
+  item.className = isFull ? "print-meta-item print-meta-full" : "print-meta-item";
   const labelElement = document.createElement("strong");
-  labelElement.textContent = `${label}: `;
+  labelElement.textContent = label;
   item.appendChild(labelElement);
-  item.appendChild(document.createTextNode(value || "Belum diisi"));
+  const valueElement = document.createElement("span");
+  valueElement.textContent = value || "—";
+  item.appendChild(valueElement);
   parent.appendChild(item);
+}
+
+function addPrintResponseField(parent, label, className, valueText) {
+  const field = document.createElement("div");
+  field.className = `write-field ${className || ""}`.trim();
+  addPrintText(field, "strong", label);
+  const lines = document.createElement("div");
+  lines.className = "write-lines";
+  if (valueText) {
+    lines.classList.add("write-lines-date");
+    lines.textContent = valueText;
+  }
+  field.appendChild(lines);
+  parent.appendChild(field);
 }
 
 function buildPrintReport() {
@@ -281,21 +297,25 @@ function buildPrintReport() {
   addPrintText(header, "h1", "Laporan Temuan Inspeksi", "print-title");
   const metadata = document.createElement("div");
   metadata.className = "print-meta";
-  addPrintField(metadata, "Alamat / perumahan", address, false);
+  addPrintField(metadata, "Alamat / nama perumahan", address, true);
   addPrintField(metadata, "Pemilik rumah", document.getElementById("ownerName").value.trim(), false);
   addPrintField(metadata, "Developer", document.getElementById("developerName").value.trim(), false);
   addPrintField(metadata, "Tanggal laporan", formatDate(getLocalDateValue()), false);
   header.appendChild(metadata);
-  addPrintText(header, "p", `${findings.length} temuan inspeksi tercatat dalam laporan ini.`, "print-summary");
+  addPrintText(header, "p", `Laporan ini memuat ${findings.length} temuan inspeksi untuk ditindaklanjuti oleh developer.`, "print-summary");
   printReportContent.appendChild(header);
 
   findings.forEach((finding, index) => {
     const section = document.createElement("article");
     section.className = "print-finding";
-    addPrintText(section, "h2", `Temuan ${index + 1}`);
+    const heading = document.createElement("div");
+    heading.className = "print-finding-heading";
+    addPrintText(heading, "span", `TEMUAN ${String(index + 1).padStart(2, "0")}`, "print-finding-number");
+    addPrintText(heading, "h2", "Hasil inspeksi", "print-finding-title");
+    section.appendChild(heading);
     const details = document.createElement("div");
     details.className = "print-finding-meta";
-    addPrintField(details, "Tanggal temuan", formatDate(finding.date), false);
+    addPrintField(details, "Tanggal ditemukan", formatDate(finding.date), false);
     section.appendChild(details);
     if (finding.photos.length > 0) {
       const photos = document.createElement("div");
@@ -308,35 +328,32 @@ function buildPrintReport() {
         photos.appendChild(image);
       });
       section.appendChild(photos);
+    } else {
+      addPrintText(section, "p", "Tidak ada foto yang dilampirkan.", "print-no-photos");
     }
-    addPrintText(section, "p", finding.caption || "Keterangan temuan belum diisi.", "print-caption");
+    const description = document.createElement("div");
+    description.className = "print-description";
+    addPrintText(description, "h3", "Keterangan temuan");
+    addPrintText(description, "p", finding.caption || "Keterangan belum diisi.", "print-caption");
+    section.appendChild(description);
 
     const response = document.createElement("section");
     response.className = "print-response";
-    addPrintText(response, "h3", "Jawaban developer (diisi saat menerima laporan)");
-    const actionField = document.createElement("div");
-    actionField.className = "write-field";
-    addPrintText(actionField, "strong", "Action perbaikan yang akan dilakukan:");
-    const actionLines = document.createElement("div");
-    actionLines.className = "write-lines";
-    actionLines.setAttribute("aria-label", "Ruang untuk menulis action perbaikan");
-    actionField.appendChild(actionLines);
-    response.appendChild(actionField);
-
-    const dueDateField = document.createElement("div");
-    dueDateField.className = "write-field due-date-field";
-    addPrintText(dueDateField, "strong", "Due date perbaikan:");
-    const dueDateLine = document.createElement("span");
-    dueDateLine.className = "due-date-line";
-    dueDateLine.textContent = "____ / ____ / ______";
-    dueDateField.appendChild(dueDateLine);
-    response.appendChild(dueDateField);
+    addPrintText(response, "h3", "Tindak lanjut developer");
+    addPrintResponseField(response, "Tindakan perbaikan", "response-action");
+    addPrintResponseField(response, "Rencana / jadwal perbaikan", "response-plan");
+    const responseDetails = document.createElement("div");
+    responseDetails.className = "print-response-details";
+    addPrintResponseField(responseDetails, "Durasi pengerjaan", "response-duration");
+    addPrintResponseField(responseDetails, "Batas waktu penyelesaian", "response-deadline", "____ / ____ / ______");
+    response.appendChild(responseDetails);
+    addPrintResponseField(response, "Catatan developer", "response-notes");
     section.appendChild(response);
     printReportContent.appendChild(section);
   });
   const footer = document.createElement("footer");
   footer.className = "print-footer";
-  addPrintText(footer, "p", "Dokumen ini disusun sebagai catatan inspeksi rumah sebelum serah-terima.");
+  addPrintText(footer, "p", "Dokumen ini merupakan catatan inspeksi rumah sebelum serah-terima. Mohon isi tindak lanjut untuk setiap temuan.");
   addPrintText(footer, "p", "This Website Dev by Zain2026", "print-credit");
   printReportContent.appendChild(footer);
   return true;
